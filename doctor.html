@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>साई अमृत नर्सिंग होम - Sai Amrut Nursing Home</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-teal: #00b4a1;
+            --dark-teal: #004d47;
+            --cyber-blue: #0066cc;
+            --neon-green: #00ff88;
+            --light-bg: #f0f7f6;
+            --dark-bg: #001a1a;
+            --text-dark: #0a1f1e;
+            --text-light: #ffffff;
+            --accent: #ff006e;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: #ffffff;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: linear-gradient(135deg, var(--dark-teal) 0%, var(--cyber-blue) 100%);
+            color: var(--text-light);
+            padding: 1rem 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0, 180, 161, 0.2);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--neon-green), var(--primary-teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--neon-green);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--neon-green);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 70px;
+            background: linear-gradient(135deg, rgba(0, 180, 161, 0.1) 0%, rgba(0, 102, 204, 0.1) 100%);
+            padding: 6rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(0, 255, 136, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--dark-teal), var(--cyber-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+        }
+
+        .hero-subtitle {
+            font-size: 1.8rem;
+            color: var(--primary-teal);
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-teal), var(--cyber-blue));
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 180, 161, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(0, 180, 161, 0.5);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary-teal);
+            border: 2px solid var(--primary-teal);
+        }
+
+        .btn-secondary:hover {
+            background: var(--light-bg);
+            transform: translateY(-3px);
+        }
+
+        /* About Section */
+        .section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--dark-teal);
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-teal), var(--neon-green));
+            border-radius: 2px;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            color: var(--primary-teal);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+            line-height: 1.8;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .feature-box {
+            background: linear-gradient(135deg, rgba(0, 180, 161, 0.1), rgba(0, 102, 204, 0.1));
+            padding: 1.5rem;
+            border-radius: 15px;
+            border-left: 4px solid var(--primary-teal);
+            transition: all 0.3s ease;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 180, 161, 0.2);
+        }
+
+        .feature-box i {
+            color: var(--neon-green);
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-box h4 {
+            color: var(--dark-teal);
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Doctors Section */
+        .doctors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .doctor-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--primary-teal);
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 180, 161, 0.3);
+        }
+
+        .doctor-header {
+            background: linear-gradient(135deg, var(--primary-teal), var(--cyber-blue));
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .doctor-icon {
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2.5rem;
+        }
+
+        .doctor-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .doctor-name-marathi {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .doctor-body {
+            padding: 1.5rem;
+        }
+
+        .doctor-body h4 {
+            color: var(--primary-teal);
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .doctor-body p {
+            color: var(--text-dark);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .credentials {
+            background: var(--light-bg);
+            padding: 1rem;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            color: var(--text-dark);
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, rgba(0, 180, 161, 0.05), rgba(0, 102, 204, 0.05));
+            padding: 2rem;
+            border-radius: 15px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .service-card:hover {
+            border-color: var(--primary-teal);
+            background: linear-gradient(135deg, rgba(0, 180, 161, 0.15), rgba(0, 102, 204, 0.15));
+            transform: translateY(-5px);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--primary-teal);
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            color: var(--dark-teal);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .service-card p {
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: linear-gradient(135deg, var(--dark-teal) 0%, var(--cyber-blue) 100%);
+            color: white;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--neon-green);
+            flex-shrink: 0;
+        }
+
+        .contact-info h4 {
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-info a {
+            color: var(--neon-green);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            padding: 0.8rem;
+            border: none;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        @media (max-width: 768px) {
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-bg);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+        }
+
+        footer .social-links {
+            margin: 1rem 0;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        footer .social-links a {
+            color: var(--primary-teal);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        footer .social-links a:hover {
+            color: var(--neon-green);
+            transform: scale(1.2);
+        }
+
+        /* Animations */
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: slideInUp 0.6s ease forwards;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-hospital"></i> Sai Amrut
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#doctors">Doctors</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>साई अमृत नर्सिंग होम</h1>
+            <p class="hero-subtitle">Sai Amrut Nursing Home</p>
+            <p>Excellence in Healthcare | Compassionate Care | Advanced Medical Services</p>
+            <div class="cta-buttons">
+                <button class="btn btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">
+                    <i class="fas fa-phone"></i> Contact Us
+                </button>
+                <button class="btn btn-secondary" onclick="alert('Emergency: 9822503607')">
+                    <i class="fas fa-exclamation-circle"></i> Emergency
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <h2 class="section-title">About Us</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <h3>Welcome to Sai Amrut Nursing Home</h3>
+                <p>
+                    We are committed to providing world-class healthcare services with a focus on patient care, 
+                    cutting-edge technology, and compassionate medical professionals.
+                </p>
+                <p>
+                    Our state-of-the-art facilities and experienced medical team ensure that every patient receives 
+                    the highest standard of care. We believe in treating our patients not just as medical cases, 
+                    but as valued members of our healthcare community.
+                </p>
+                <div class="about-features">
+                    <div class="feature-box">
+                        <i class="fas fa-microscope"></i>
+                        <h4>Advanced Technology</h4>
+                        <p>Latest medical equipment</p>
+                    </div>
+                    <div class="feature-box">
+                        <i class="fas fa-user-md"></i>
+                        <h4>Expert Doctors</h4>
+                        <p>Highly qualified professionals</p>
+                    </div>
+                    <div class="feature-box">
+                        <i class="fas fa-heart"></i>
+                        <h4>Patient Care</h4>
+                        <p>24/7 medical support</p>
+                    </div>
+                    <div class="feature-box">
+                        <i class="fas fa-shield-alt"></i>
+                        <h4>Safe & Secure</h4>
+                        <p>Certified standards</p>
+                    </div>
+                </div>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: center;">
+                <div style="background: linear-gradient(135deg, rgba(0, 180, 161, 0.2), rgba(0, 102, 204, 0.2)); 
+                            padding: 3rem; border-radius: 20px; text-align: center;">
+                    <i class="fas fa-hospital" style="font-size: 5rem; color: var(--primary-teal); margin-bottom: 1rem;"></i>
+                    <h3 style="color: var(--dark-teal); margin-top: 1rem;">Trusted Healthcare</h3>
+                    <p style="color: var(--text-dark); margin-top: 0.5rem;">Excellence in medical care</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctors Section -->
+    <section class="section" id="doctors">
+        <h2 class="section-title">Our Doctors</h2>
+        <div class="doctors-grid">
+            <!-- Doctor 1 -->
+            <div class="doctor-card fade-in">
+                <div class="doctor-header">
+                    <div class="doctor-icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div class="doctor-name">Dr. Tanaji Sukhdev Sonawane</div>
+                    <div class="doctor-name-marathi">डॉ. तानाजी सुखदेव सोनवणे</div>
+                </div>
+                <div class="doctor-body">
+                    <h4>Specialization</h4>
+                    <p>Homeopathy & General Medicine</p>
+                    <div class="credentials">
+                        <strong>Qualifications:</strong><br>
+                        • C.C.M.P. (Certificate in Clinical Microbiology & Pathology)<br>
+                        • B.H.M.S. (M.U.H.S.) - Bachelor of Homeopathic Medicine<br>
+                        • C.C.H. (Certificate in Clinical Homoeopathy)<br>
+                        • C.G.O. (Pune)<br>
+                        <strong>Reg.No: 41818</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Doctor 2 -->
+            <div class="doctor-card fade-in">
+                <div class="doctor-header">
+                    <div class="doctor-icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div class="doctor-name">Dr. Ankita Tanaji Sonawane</div>
+                    <div class="doctor-name-marathi">डॉ. अंकिता तानाजी सोनवणे</div>
+                </div>
+                <div class="doctor-body">
+                    <h4>Specialization</h4>
+                    <p>Homeopathy & Clinical Medicine</p>
+                    <div class="credentials">
+                        <strong>Qualifications:</strong><br>
+                        • B.H.M.S. (M.U.H.S.) - Bachelor of Homeopathic Medicine<br>
+                        • Advanced Clinical Practice Diploma<br>
+                        • Patient Care Certified<br>
+                        <strong>Reg.No: 81706</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section" id="services">
+        <h2 class="section-title">Our Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-stethoscope"></i></div>
+                <h3>General Medicine</h3>
+                <p>Comprehensive medical care for all general health concerns and treatments.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-heartbeat"></i></div>
+                <h3>Emergency Care</h3>
+                <p>24/7 emergency medical support with rapid response team.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-pills"></i></div>
+                <h3>Homeopathy</h3>
+                <p>Natural and holistic homeopathic treatments for wellness.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-microscope"></i></div>
+                <h3>Diagnostics</h3>
+                <p>Advanced laboratory and diagnostic services.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-bed"></i></div>
+                <h3>Inpatient Care</h3>
+                <p>Comfortable nursing care with modern facilities.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-hand-holding-heart"></i></div>
+                <h3>Follow-up Care</h3>
+                <p>Personalized follow-up and patient support programs.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact">
+        <h2 class="section-title" style="color: white;">Contact Us</h2>
+        <div class="contact-content">
+            <div class="contact-info">
+                <h3>Get in Touch</h3>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div>
+                        <h4>Phone</h4>
+                        <a href="tel:9822503607">9822503607</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div>
+                        <h4>Email</h4>
+                        <a href="mailto:tanajisonawane77@gmail.com">tanajisonawane77@gmail.com</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div>
+                        <h4>Address</h4>
+                        <p>Mahatma Phule Nagar,<br>
+                           Ganur Road, Chandwad,<br>
+                           Nashik, Maharashtra 422609</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <h3>Send us a Message</h3>
+                <form onsubmit="sendMessage(event)">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone</label>
+                        <input type="tel" id="phone" name="phone">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p><strong>साई अमृत नर्सिंग होम | Sai Amrut Nursing Home</strong></p>
+        <p>Dedicated to Your Health & Wellness</p>
+        <div class="social-links">
+            <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+        <p>&copy; 2024 Sai Amrut Nursing Home. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Smooth scroll animation
+        function sendMessage(event) {
+            event.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const message = document.getElementById('message').value;
+
+            // Create mailto link with message
+            const mailtoLink = `mailto:tanajisonawane77@gmail.com?subject=Appointment Request from ${name}&body=Name: ${name}%0AEmail: ${email}%0APhone: ${phone}%0AMessage: ${message}`;
+            
+            window.location.href = mailtoLink;
+            
+            // Reset form
+            setTimeout(() => {
+                document.querySelector('form').reset();
+            }, 500);
+        }
+
+        // Fade in animations on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observe all service cards and doctor cards
+        document.querySelectorAll('.service-card, .feature-box').forEach(element => {
+            observer.observe(element);
+        });
+    </script>
+</body>
+</html>
